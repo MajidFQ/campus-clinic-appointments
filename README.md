@@ -19,3 +19,7 @@ The included Express and SQLite implementation adapts the CampusPass backend. Ab
 Run `npm run lint`, `npm run typecheck` and `npm run build`. Install Chrome or run `npx playwright install --with-deps chromium` before `npm test`. Playwright uses an isolated Express and SQLite API. See [test output](evidence/tests.png) and [correlated curl and Pino logs](evidence/logs.txt).
 
 Run `npm run evidence:logs` to exercise both health responses and capture a real curl transcript. Health checks the upstream catalogue with a three-second timeout.
+
+The live smoke test checked search, pagination, the clinic slot detail, custom 404, both test roles, appointment creation, the 409 conflict, staff cancellation and HTTP 200 health. The cancellation freed the test slot for the next run.
+
+![Student appointment dashboard](evidence/booking.png)

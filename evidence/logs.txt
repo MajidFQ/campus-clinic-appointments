@@ -1,0 +1,47 @@
+curl -H "x-correlation-id: exam-FA23-BCS-007" --include --silent --show-error --max-time 8 http://localhost:3207/api/health
+HTTP/1.1 200 OK
+x-correlation-id: exam-FA23-BCS-007
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cache-control: no-store
+content-type: application/json
+Date: Fri, 01 Jan 2027 12:03:29 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"ok","uptime":5.050273153,"timestamp":"2027-01-01T12:03:29.039Z","dependencies":{"api":"up"}}
+
+{"level":30,"time":1798805008993,"correlationId":"exam-FA23-BCS-007","method":"GET","path":"/api/health","msg":"Checking clinic catalogue"}
+{"level":30,"time":1798805009038,"correlationId":"exam-FA23-BCS-007","method":"GET","path":"/api/health","status":200,"dependencies":{"api":"up"},"durationMs":46,"msg":"Health check complete"}
+
+curl --include --silent --show-error --max-time 8 http://localhost:3207/api/health
+HTTP/1.1 200 OK
+x-correlation-id: d1270bbd-7610-405b-98e6-3f84dbb1e61b
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cache-control: no-store
+content-type: application/json
+Date: Fri, 01 Jan 2027 12:03:29 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"ok","uptime":5.135719207,"timestamp":"2027-01-01T12:03:29.124Z","dependencies":{"api":"up"}}
+
+{"level":30,"time":1798805009113,"correlationId":"d1270bbd-7610-405b-98e6-3f84dbb1e61b","method":"GET","path":"/api/health","msg":"Checking clinic catalogue"}
+{"level":30,"time":1798805009124,"correlationId":"d1270bbd-7610-405b-98e6-3f84dbb1e61b","method":"GET","path":"/api/health","status":200,"dependencies":{"api":"up"},"durationMs":11,"msg":"Health check complete"}
+
+curl --include --silent --show-error --max-time 8 http://localhost:3207/api/health
+HTTP/1.1 503 Service Unavailable
+x-correlation-id: 69e7603a-e107-4a26-8619-12f3146f979a
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cache-control: no-store
+content-type: application/json
+Date: Fri, 01 Jan 2027 12:03:29 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"unhealthy","uptime":5.198177337,"timestamp":"2027-01-01T12:03:29.186Z","dependencies":{"api":"down"}}
+
+{"level":30,"time":1798805009181,"correlationId":"69e7603a-e107-4a26-8619-12f3146f979a","method":"GET","path":"/api/health","msg":"Checking clinic catalogue"}
+{"level":40,"time":1798805009186,"correlationId":"69e7603a-e107-4a26-8619-12f3146f979a","method":"GET","path":"/api/health","status":503,"dependencies":{"api":"down"},"durationMs":5,"msg":"Health check complete"}
